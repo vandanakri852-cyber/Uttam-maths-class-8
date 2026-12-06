@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#155eef">
+<title>Uttam's Class 8 Maths</title>
+<style>
+:root{--blue:#155eef;--navy:#102a56;--pale:#edf4ff;--ink:#172b4d;--muted:#64748b;--white:#fff;--green:#15803d;--red:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fc;color:var(--ink);font:16px/1.55 Arial,sans-serif}
+header{background:linear-gradient(130deg,#1046a8,#3984ff);color:white;padding:25px 18px 22px;border-radius:0 0 24px 24px}
+header h1{font-size:25px;margin:0 0 5px}
+header p{margin:0;color:#e5efff}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;padding:10px;background:#fff;box-shadow:0 2px 12px #102a5612}
+button{border:0;border-radius:10px;padding:11px 14px;background:var(--blue);color:white;font-weight:700;font-size:14px;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+nav button{flex:1}
+.wrap{max-width:900px;margin:auto;padding:15px}
+.card{background:white;border:1px solid #e7edf6;border-radius:16px;padding:17px;margin:0 0 15px;box-shadow:0 5px 18px #102a5609}
+h2{color:#1551b7;font-size:21px;margin:0 0 10px}
+h3{font-size:17px;margin:12px 0 8px}
+.muted{color:var(--muted);font-size:13px}
+.hero{background:#e8f1ff;border-radius:16px;padding:18px;margin-bottom:15px}
+.hero h2{font-size:23px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:white;padding:12px;border-radius:12px;text-align:center}
+.stat b{display:block;color:var(--blue);font-size:22px}
+.chapter{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;background:var(--pale);color:#16499d;border:1px solid #dce9ff;margin:7px 0;padding:13px}
+.chapter small{display:block;color:#64748b;font-weight:400}
+.back{background:#e6efff;color:#1551b7;margin-bottom:12px}
+.pill{display:inline-block;background:#e7f0ff;color:#1551b7;border-radius:30px;padding:4px 10px;font-size:12px;font-weight:700}
+.question{background:#f7f9fd;border:1px solid #e5ebf5;border-radius:12px;padding:13px;margin:10px 0}
+.solution{background:#eef7ff;border-left:4px solid var(--blue);padding:11px;border-radius:8px;margin-top:9px;white-space:pre-line}
+input[type=text]{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;margin:8px 0}
+.option{width:100%;display:block;text-align:left;background:#f0f5ff;color:#16499d;border:1px solid #dce8ff;margin:7px 0}
+.option.chosen{outline:2px solid var(--blue);background:#e1edff}
+.option.good{background:#dcfce7;color:#166534;border-color:#86efac}
+.option.bad{background:#fee2e2;color:#991b1b;border-color:#fecaca}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.secondary{background:#e6efff;color:#1551b7}
+.hidden{display:none!important}
+.progress{height:8px;background:#e5eaf2;border-radius:20px;overflow:hidden;margin:10px 0}
+.progress span{display:block;height:100%;background:var(--blue);width:0}
+footer{text-align:center;background:#102a56;color:#e5efff;padding:22px;margin-top:20px}
+@media(min-width:650px){.chapter-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.chapter{margin:0 0 8px}}
+</style>
+</head>
+<body>
+<header>
+ <h1>📘 Uttam's Class 8 Maths</h1>
+ <p>Learn • Step-by-step solutions • Practice • Quiz</p>
+</header>
+<nav>
+ <button onclick="showPage('home')">Home</button>
+ <button onclick="showPage('chapters')">Chapters</button>
+ <button onclick="showPage('practice')">Practice</button>
+</nav>
+<main class="wrap">
+<section id="home">
+ <div class="hero">
+  <span class="pill">CLASS 8 MATHEMATICS</span>
+  <h2>Welcome, Student! 👋</h2>
+  <p>Choose a chapter, study solved examples, then test yourself with a quiz.</p>
+  <div class="grid">
+   <div class="stat"><b id="chapterCount">13</b><span class="muted">Chapters</span></div>
+   <div class="stat"><b>20</b><span class="muted">Practice questions per chapter</span></div>
+  </div>
+ </div>
+ <div class="card"><h2>📚 Chapters</h2><p class="muted">Tap any chapter to open its lessons.</p><div id="homeChapters" class="chapter-grid"></div></div>
+</section>
+<section id="chapters" class="hidden">
+ <div class="card"><h2>All Chapters</h2><div id="allChapters" class="chapter-grid"></div></div>
+</section>
+<section id="lesson" class="hidden">
+ <button class="back" onclick="showPage('chapters')">← All Chapters</button>
+ <div class="card">
+  <span class="pill" id="chapterLabel"></span>
+  <h2 id="lessonTitle"></h2>
+  <p class="muted">20 practice examples with worked steps. Try each question before opening its solution.</p>
+  <div id="questionBank"></div>
+ </div>
+ <div class="card" id="quizCard">
+  <h2>🎯 Chapter Quiz</h2>
+  <p class="muted" id="quizCount"></p>
+  <div class="progress"><span id="quizProgress"></span></div>
+  <h3 id="quizQuestion"></h3>
+  <div id="quizOptions"></div>
+  <p id="quizFeedback" aria-live="polite"></p>
+  <div class="actions"><button id="quizButton" onclick="quizAction()">Check answer</button><button class="secondary" onclick="restartQuiz()">Restart quiz</button></div>
+  <div id="quizResult" class="question hidden"></div>
+ </div>
+</section>
+<section id="practice" class="hidden">
+ <div class="card"><h2>✍️ Practice Centre</h2><p>Select a chapter to see its 20 solved practice questions and chapter quiz.</p><div id="practiceChapters" class="chapter-grid"></div></div>
+</section>
+</main>
+<footer><b>Uttam's Class 8 Maths</b><br><span class="muted" style="color:#dbeafe">Learn today, grow every day.</span></footer>
+<script>
+"use strict";
+const chapterNames=[
+"Rational Numbers","Linear Equations","Understanding Quadrilaterals","Data Handling",
+"Squares and Square Roots","Cubes and Cube Roots","Comparing Quantities",
+"Algebraic Expressions","Mensuration","Exponents and Powers",
+"Direct and Inverse Proportions","Factorisation","Introduction to Graphs"
+];
+
+function makeBank(id){
+ const bank=[];
+ const add=(q,a,steps)=>bank.push({q,a:String(a),steps});
+ for(let n=1;n<=20;n++){
+  let a,b,c;
+  switch(id){
+  case 0:
+   a=n%7+1;b=n%5+2;c=n%4+2;
+   if(n%2){let num=a*c+b,den=b*c;let g=gcd(num,den);add(`Add: ${a}/${b} + 1/${c}`,`${num/g}/${den/g}`,[`Take the LCM of ${b} and ${c}: ${den}.`,`Convert: ${a}/${b} = ${a*c}/${den}; 1/${c} = ${b}/${den}.`,`Add: (${a*c}+${b})/${den} = ${num}/${den}.`,`Reduce by ${g}: answer = ${num/g}/${den/g}.`]);}
+   else{add(`Find the reciprocal of ${a}/${b}`,`${b}/${a}`,[`For a non-zero fraction, interchange numerator and denominator.`,`So reciprocal of ${a}/${b} is ${b}/${a}.`]);}
+   break;
+  case 1:
+   a=n%9+2;b=n%11+1;c=a*3+b;
+   add(`Solve: ${a}x + ${b} = ${c}`,`${(c-b)/a}`,[`Subtract ${b} from both sides: ${a}x = ${c-b}.`,`Divide both sides by ${a}.`,`x = ${(c-b)/a}.`]);break;
+  case 2:
+   a=n%5+3;b=360-(a*20);
+   add(`Three angles of a quadrilateral are ${a*20}°, ${a*20}° and ${a*20}°. Find the fourth angle.`,`${b}`,[`Sum of angles in a quadrilateral = 360°.`,`Known sum = ${a*20} + ${a*20} + ${a*20} = ${a*60}°.`,`Fourth angle = 360° − ${a*60}° = ${b}°.`]);break;
+  case 3:
+   a=n%8+2;b=a+2;c=a+4;
+   add(`Find the mean of ${a}, ${b}, ${c}.`,`${b}`,[`Mean = sum of observations ÷ number of observations.`,`Sum = ${a} + ${b} + ${c} = ${a+b+c}.`,`Mean = ${a+b+c} ÷ 3 = ${b}.`]);break;
+  case 4:
+   a=n+2;
+   add(`Find the square of ${a}.`,`${a*a}`,[`Square means multiply the number by itself.`,` ${a} × ${a} = ${a*a}.`,`Answer = ${a*a}.`]);break;
+  case 5:
+   a=n%10+2;
+   add(`Find the cube of ${a}.`,`${a*a*a}`,[`Cube means multiply the number three times.`,` ${a} × ${a} × ${a} = ${a*a*a}.`,`Answer = ${a*a*a}.`]);break;
+  case 6:
+   a=n*5;b=(n%8+2)*10;
+   add(`Find ${a}% of ${b}.`,`${a*b/100}`,[`Percentage means “out of 100”.`,`Calculate: ${a}/100 × ${b}.`,`(${a} × ${b}) ÷ 100 = ${a*b/100}.`]);break;
+  case 7:
+   a=n%8+2;b=n%6+1;
+   add(`Simplify: ${a}x + ${b}x.`,`${a+b}x`,[`Both terms have the same variable x.`,`Add the coefficients: ${a} + ${b} = ${a+b}.`,`Answer = ${a+b}x.`]);break;
+  case 8:
+   a=n%9+3;b=n%7+2;
+   add(`Find the area of a rectangle with length ${a} cm and breadth ${b} cm.`,`${a*b} cm²`,[`Area of rectangle = length × breadth.`,`Substitute: ${a} × ${b}.`,`Area = ${a*b} cm².`]);break;
+  case 9:
+   a=n%5+2;b=n%3+2;
+   add(`Evaluate ${a}^${b}.`,`${a**b}`,[`A power tells how many times the base is multiplied by itself.`,` ${a}^${b} = ${Array(b).fill(a).join(" × ")}.`,`Answer = ${a**b}.`]);break;
+  case 10:
+   a=n%7+2;b=a*5;c=n%5+2;
+   add(`If ${a} notebooks cost ₹${b}, what is the cost of ${c} notebooks at the same rate?`,`${c*5}`,[`Cost per notebook = ₹${b} ÷ ${a} = ₹5.`,`Cost of ${c} notebooks = ${c} × ₹5.`,`Answer = ₹${c*5}.`]);break;
+  case 11:
+   a=n%8+2;b=n%6+1;
+   add(`Factorise: ${a}x + ${a*b}.`,`${a}(x + ${b})`,[`The common factor in both terms is ${a}.`,`Divide each term by ${a}: ${a}x ÷ ${a} = x; ${a*b} ÷ ${a} = ${b}.`,`Answer = ${a}(x + ${b}).`]);break;
+  case 12:
+   a=n%8+1;b=a*2;
+   add(`A point has x-coordinate ${a} and y-coordinate ${b}. Write its ordered pair.`,`(${a}, ${b})`,[`An ordered pair is written as (x, y).`,`Put x-coordinate first: ${a}.`,`Put y-coordinate second: ${b}.`,`Answer = (${a}, ${b}).`]);break;
+  }
+ }
+ return bank;
+}
+function gcd(a,b){while(b){let t=b;b=a%b;a=t;}return Math.abs(a)||1;}
+const banks=chapterNames.map((_,i)=>makeBank(i));
+let active=0,qi=0,score=0,selected=-1,checked=false,finished=false;
+const $=id=>document.getElementById(id);
+function showPage(name){
+ ["home","chapters","lesson","practice"].forEach(p=>$(p).classList.toggle("hidden",p!==name));
+ window.scrollTo(0,0);
+}
+function chapterButtons(target){
+ $(target).innerHTML=chapterNames.map((name,i)=>
+ `<button class="chapter" data-chapter="${i}"><span><b>Chapter ${i+1}</b><small>${name}</small></span><b>Open →</b></button>`).join("");
+}
+function openChapter(i){
+ if(!Number.isInteger(i)||i<0||i>=chapterNames.length)return;
+ active=i;showPage("lesson");
+ $("chapterLabel").textContent="CHAPTER "+(i+1);
+ $("lessonTitle").textContent=chapterNames[i];
+ $("questionBank").innerHTML=banks[i].map((item,j)=>`
+ <article class="question">
+  <b>Q${j+1}. ${item.q}</b>
+  <div class="actions"><button class="secondary" data-solution="${j}" aria-expanded="false">Show step-by-step solution</button></div>
+  <div id="solution${j}" class="solution hidden"><b>Answer: ${item.a}</b>\n${item.steps.map((s,k)=>`Step ${k+1}: ${s}`).join("\n")}</div>
+ </article>`).join("");
+ startQuiz();
+}
+document.addEventListener("click",e=>{
+ const chapter=e.target.closest("[data-chapter]");
+ if(chapter){openChapter(Number(chapter.dataset.chapter));return;}
+ const sol=e.target.closest("[data-solution]");
+ if(sol){const box=$("solution"+sol.dataset.solution);box.classList.toggle("hidden");sol.textContent=box.classList.contains("hidden")?"Show step-by-step solution":"Hide solution";sol.setAttribute("aria-expanded",String(!box.classList.contains("hidden")));}
+});
+function startQuiz(){qi=0;score=0;selected=-1;checked=false;finished=false;$("quizResult").classList.add("hidden");$("quizButton").classList.remove("hidden");renderQuiz();}
+function renderQuiz(){
+ const item=banks[active][qi];
+ const distractors=[];
+ const num=Number(item.a.match(/^-?\d+(\.\d+)?/)?.[0]);
+ if(Number.isFinite(num))distractors.push(String(num+1),String(num+2),String(Math.max(0,num-1)));
+ else distractors.push("None of these","Cannot be determined","All of these");
+ const shuffled=[item.a,...distractors];
+ const offset=(qi+active)%4;
+ const arranged=shuffled.slice(offset).concat(shuffled.slice(0,offset));
+ const correct=arranged.indexOf(item.a);
+ $("quizQuestion").textContent=item.q;
+ $("quizCount").textContent=`Question ${qi+1} of 20`;
+ $("quizProgress").style.width=((qi+1)/20*100)+"%";
+ $("quizOptions").innerHTML=arranged.map((v,j)=>`<button class="option" data-option="${j}">${"ABCD"[j]}. ${v}</button>`).join("");
+ $("quizFeedback").textContent="";
+ $("quizButton").textContent="Check answer";
+ $("quizButton").dataset.correct=correct;
+ selected=-1;checked=false;
+}
+$("quizOptions").addEventListener("click",e=>{
+ const btn=e.target.closest("[data-option]");
+ if(!btn||checked||finished)return;
+ selected=Number(btn.dataset.option);
+ document.querySelectorAll(".option").forEach((b,i)=>b.classList.toggle("chosen",i===selected));
+});
+function quizAction(){
+ if(finished){startQuiz();return;}
+ const correct=Number($("quizButton").dataset.correct);
+ if(!checked){
+  if(selected<0){$("quizFeedback").textContent="Please select an option first.";return;}
+  checked=true;
+  const buttons=document.querySelectorAll(".option");
+  buttons[correct].classList.add("good");
+  if(selected===correct){score++;$("quizFeedback").textContent="Correct! Well done.";$("quizFeedback").style.color="#15803d";}
+  else{buttons[selected].classList.add("bad");$("quizFeedback").textContent="Not quite. The correct option is highlighted.";$("quizFeedback").style.color="#b91c1c";}
+  $("quizButton").textContent=qi===19?"See result":"Next question";
+ }else{
+  qi++;
+  if(qi>=20){showResult();}else renderQuiz();
+ }
+}
+function showResult(){
+ finished=true;
+ const pct=Math.round(score/20*100);
+ $("quizQuestion").textContent="Quiz completed!";
+ $("quizCount").textContent="Your result";
+ $("quizOptions").innerHTML="";
+ $("quizFeedback").textContent="You finished this chapter quiz.";
+ $("quizResult").classList.remove("hidden");
+ $("quizResult").innerHTML=`<h2 style="text-align:center">🎉 ${score} / 20</h2><p style="text-align:center">Score: ${pct}%</p><p style="text-align:center">${pct>=80?"Excellent work!":pct>=50?"Good effort. Keep practising!":"Keep learning and try again!"}</p>`;
+ $("quizButton").textContent="Restart quiz";
+ $("quizProgress").style.width="100%";
+}
+function restartQuiz(){startQuiz();}
+chapterButtons("homeChapters");
+chapterButtons("allChapters");
+chapterButtons("practiceChapters");
+$("chapterCount").textContent=chapterNames.length;
+</script>
+</body>
+</html>
